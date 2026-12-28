@@ -1,0 +1,44 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+base { archivesName = project.archives_base_name }
+version = project.mod_version
+group = project.maven_group
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    include modImplementation(fabricApi.module("fabric-api-base", project.fabric_api_version))
+    include modImplementation(fabricApi.module("fabric-command-api-v2", project.fabric_api_version))
+    include modImplementation(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_api_version))
+    include modImplementation(fabricApi.module("fabric-key-binding-api-v1", project.fabric_api_version))
+}
+
+// 開発用: 実際のゲームを起動して検出から解析まで確かめるテスト（./gradlew runClientGameTest）
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "omniseed-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = false
+    }
+}
+dependencies {
+    for (m in ["fabric-client-gametest-api-v1", "fabric-resource-loader-v1"]) modGametestImplementation(fabricApi.module(m, project.fabric_api_version))
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+jar { from("LICENSE") }
+test { failOnNoDiscoveredTests = false }
+
+loom { runs.configureEach { vmArg "-Domniseed.profile=true" } }

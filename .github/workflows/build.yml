@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: jar を作る
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omniseed
+          path: build/libs/omniseed-*.jar
+      - name: タグのときはダウンロードページに載せる
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          test "v$V" = "$GITHUB_REF_NAME" || { echo "タグ $GITHUB_REF_NAME と mod_version=$V が違います"; exit 1; }
+          printf '%s\n' "下の \`omniseed-$V.jar\` を \`mods\` フォルダに入れてください（Minecraft Java 1.21.11 / Fabric 用）。" "" "シード特定を禁止しているサーバーでは使わないでください。使い方は README を見てください。" > notes.md
+          gh release create "$GITHUB_REF_NAME" "build/libs/omniseed-$V.jar" --title "OmniSeed $V" --notes-file notes.md

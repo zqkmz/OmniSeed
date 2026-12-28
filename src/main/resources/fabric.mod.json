@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "omniseed",
+  "version": "${version}",
+  "name": "OmniSeed",
+  "description": "岩盤・構造物・エンドの柱などをまとめて使って、ワールドのシードを自動で特定します。",
+  "authors": ["zqkmz"],
+  "contact": {
+    "homepage": "https://github.com/zqkmz/OmniSeed",
+    "sources": "https://github.com/zqkmz/OmniSeed",
+    "issues": "https://github.com/zqkmz/OmniSeed/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["io.github.omniseed.client.OmniSeedClient"] },
+  "mixins": ["omniseed.mixins.json"],
+  "depends": { "fabricloader": ">=0.17.0", "minecraft": "1.21.11", "java": ">=21" }
+}

@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "omniseed-gametest", "version": "1", "environment": "*",
+  "entrypoints": { "fabric-client-gametest": ["io.github.omniseed.gametest.RealWorldTest"] } }

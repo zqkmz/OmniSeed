@@ -1,0 +1,1 @@
+{ "required": true, "package": "io.github.omniseed.mixin", "compatibilityLevel": "JAVA_21", "client": ["BiomeManagerAccessor"], "injectors": { "defaultRequire": 1 } }
