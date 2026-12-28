@@ -86,11 +86,3 @@ Java 21 が必要です。
 - `src/main/resources/assets/omniseed/signatures.txt.gz` は構造物を見分ける目印の一覧で、`SignatureGen` が Minecraft 本体のデータから作ったものです。
 
 `gradle.properties` の `mod_version` を上げ、GitHub の「Releases」→「Draft a new release」で同じ番号のタグ（例: `v0.2.1`）を作って公開すると、数分で jar が自動で付きます。
-
-## ライセンスと謝辞
-
-[MIT License](LICENSE)
-
-考え方は [SeedCrackerX](https://github.com/19MisterX98/seedcrackerX) と [Nether_Bedrock_Cracker](https://github.com/19MisterX98/Nether_Bedrock_Cracker) を参考にしました（コードは含んでいません）。
-
-Minecraft の公式製品ではありません。Mojang や Microsoft とは関係ありません。
