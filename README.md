@@ -85,7 +85,7 @@ Java 21 が必要です。
 - `client` … 画面・コマンド・保存
 - `src/main/resources/assets/omniseed/signatures.txt.gz` は構造物を見分ける目印の一覧で、`SignatureGen` が Minecraft 本体のデータから作ったものです。
 
-`gradle.properties` の `mod_version` を上げ、同じ番号のタグ（例: `v0.2.1`）を push すると、jar が自動で作られてダウンロードページに載ります。
+`gradle.properties` の `mod_version` を上げ、GitHub の「Releases」→「Draft a new release」で同じ番号のタグ（例: `v0.2.1`）を作って公開すると、数分で jar が自動で付きます。
 
 ## ライセンスと謝辞
 

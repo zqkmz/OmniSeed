@@ -35,4 +35,6 @@ jobs:
           V=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
           test "v$V" = "$GITHUB_REF_NAME" || { echo "タグ $GITHUB_REF_NAME と mod_version=$V が違います"; exit 1; }
           printf '%s\n' "下の \`omniseed-$V.jar\` を \`mods\` フォルダに入れてください（Minecraft Java 1.21.11 / Fabric 用）。" "" "シード特定を禁止しているサーバーでは使わないでください。使い方は README を見てください。" > notes.md
-          gh release create "$GITHUB_REF_NAME" "build/libs/omniseed-$V.jar" --title "OmniSeed $V" --notes-file notes.md
+          # 画面から先にリリースを作った場合は、jar を付けるだけ
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "OmniSeed $V" --notes-file notes.md
+          gh release upload "$GITHUB_REF_NAME" "build/libs/omniseed-$V.jar" --clobber
